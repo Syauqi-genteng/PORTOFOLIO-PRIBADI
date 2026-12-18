@@ -1,0 +1,307 @@
+/* ============================================================
+   CV — A4, siap dicetak / disimpan sebagai PDF
+   ============================================================ */
+:root {
+  --ink: #14171c;
+  --ink-soft: #3c434d;
+  --muted: #6b7280;
+  --line: #e2e4e8;
+  --accent: #c2410c;
+  --accent-soft: #fdf1eb;
+  --page-w: 210mm;
+  --page-h: 297mm;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: #e9eaec;
+  color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 10pt;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+/* ---------- toolbar ---------- */
+.cv-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: rgba(20, 23, 28, 0.94);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 0.82rem;
+}
+.cv-toolbar .spacer { flex: 1; }
+.cv-toolbar .hint { color: #9aa1ab; font-size: 0.76rem; }
+.cv-toolbar button,
+.cv-toolbar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.cv-toolbar button:hover,
+.cv-toolbar a:hover { background: rgba(255, 255, 255, 0.1); }
+.cv-toolbar .primary { background: var(--accent); border-color: var(--accent); }
+.cv-toolbar .primary:hover { background: #bf4112; }
+.cv-toolbar svg { width: 14px; height: 14px; }
+
+/* ---------- page ---------- */
+.page {
+  width: var(--page-w);
+  min-height: var(--page-h);
+  margin: 24px auto 48px;
+  background: #fff;
+  box-shadow: 0 18px 50px -18px rgba(20, 23, 28, 0.4);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---------- header ---------- */
+.cv-head {
+  background: var(--ink);
+  color: #fff;
+  padding: 9mm 14mm 6.5mm;
+  position: relative;
+  overflow: hidden;
+}
+.cv-head::after {
+  content: "";
+  position: absolute;
+  right: -40mm; top: -50mm;
+  width: 110mm; height: 110mm;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 77, 23, 0.24), transparent 62%);
+}
+.cv-head .kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 6.8pt;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ff9a6a;
+  margin-bottom: 4mm;
+}
+.cv-head h1 {
+  font-family: "Sora", sans-serif;
+  font-size: 23pt;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 2.5mm;
+}
+.cv-head .role {
+  font-size: 10pt;
+  color: #c8ccd2;
+  max-width: 130mm;
+  line-height: 1.45;
+}
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3mm 6mm;
+  margin-top: 6mm;
+  font-size: 8pt;
+  color: #d5d8dd;
+  position: relative;
+}
+.cv-contact span { display: inline-flex; align-items: center; gap: 1.6mm; }
+.cv-contact svg { width: 3.2mm; height: 3.2mm; opacity: 0.75; flex: none; }
+
+/* ---------- body ---------- */
+.cv-body {
+  display: grid;
+  grid-template-columns: 1fr 62mm;
+  gap: 8mm;
+  padding: 5.5mm 14mm 4mm;
+  flex: 1;
+  align-items: start;
+}
+.col-main { min-width: 0; }
+.col-side { min-width: 0; border-left: 0.3mm solid var(--line); padding-left: 6mm; }
+
+/* section */
+.sec { margin-bottom: 3.2mm; }
+.sec:last-child { margin-bottom: 0; }
+.sec-title {
+  display: flex;
+  align-items: center;
+  gap: 2.5mm;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 6.9pt;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 3mm;
+  white-space: nowrap;
+}
+.sec-title::after {
+  content: "";
+  flex: 1;
+  height: 0.25mm;
+  background: var(--line);
+}
+
+/* profile */
+.cv-summary { font-size: 9pt; color: var(--ink-soft); line-height: 1.6; }
+
+/* experience */
+.xp { margin-bottom: 2.6mm; break-inside: avoid; }
+.xp:last-child { margin-bottom: 0; }
+.xp-top { display: flex; align-items: baseline; justify-content: space-between; gap: 4mm; }
+.xp h3 { font-family: "Sora", sans-serif; font-size: 10pt; font-weight: 600; letter-spacing: -0.01em; }
+.xp .period {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 6.8pt;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.xp .org { font-size: 8.6pt; color: var(--accent); font-weight: 500; margin-top: 0.6mm; }
+.xp .org span { color: var(--muted); font-weight: 400; }
+.xp p.desc { font-size: 8.6pt; color: var(--ink-soft); margin-top: 1.6mm; line-height: 1.55; }
+.xp ul { margin-top: 1.6mm; display: grid; gap: 0.9mm; }
+.xp li {
+  position: relative;
+  padding-left: 3.6mm;
+  font-size: 8.3pt;
+  color: var(--ink-soft);
+  line-height: 1.42;
+}
+.xp li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 1.55mm;
+  width: 1.3mm; height: 1.3mm;
+  background: var(--accent);
+  border-radius: 0.2mm;
+  opacity: 0.75;
+}
+
+/* projects */
+.proj { margin-bottom: 2.5mm; break-inside: avoid; }
+.proj:last-child { margin-bottom: 0; }
+.proj h3 { font-size: 9.2pt; font-weight: 600; font-family: "Sora", sans-serif; }
+.proj .meta {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 6.5pt;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  margin-top: 0.4mm;
+}
+.proj p { font-size: 8.2pt; color: var(--ink-soft); margin-top: 1.2mm; line-height: 1.5; }
+
+/* sidebar blocks */
+.side-block { margin-bottom: 5.5mm; }
+.side-block:last-child { margin-bottom: 0; }
+.side-title {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 6.7pt;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2.4mm;
+  padding-bottom: 1.6mm;
+  border-bottom: 0.25mm solid var(--line);
+}
+
+.skill-row { margin-bottom: 2.8mm; }
+.skill-row:last-child { margin-bottom: 0; }
+.skill-row h4 { font-size: 8.3pt; font-weight: 600; margin-bottom: 0.8mm; }
+.skill-row p { font-size: 7.9pt; color: var(--muted); line-height: 1.45; }
+
+.edu-item { margin-bottom: 3mm; }
+.edu-item:last-child { margin-bottom: 0; }
+.edu-item h4 { font-size: 8.4pt; font-weight: 600; line-height: 1.35; }
+.edu-item .sub { font-size: 7.9pt; color: var(--muted); margin-top: 0.5mm; }
+.edu-item .gpa { font-size: 7.9pt; color: var(--accent); font-weight: 600; margin-top: 0.6mm; }
+
+.lang-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 3mm;
+  font-size: 8pt;
+  padding: 1.2mm 0;
+  border-bottom: 0.2mm dotted var(--line);
+}
+.lang-row:last-child { border-bottom: 0; }
+.lang-row span:last-child { color: var(--muted); text-align: right; font-size: 7.6pt; }
+
+.tool-tags { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+.tool-tags span {
+  font-size: 7.4pt;
+  padding: 0.9mm 1.8mm;
+  border-radius: 0.8mm;
+  background: #f3f4f6;
+  color: var(--ink-soft);
+}
+
+/* footer */
+.cv-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 6mm;
+  padding: 2.5mm 14mm 3mm;
+  border-top: 0.25mm solid var(--line);
+  font-size: 7pt;
+  color: var(--muted);
+  margin-top: auto;
+}
+.cv-foot b { color: var(--ink-soft); font-weight: 500; }
+
+/* ---------- responsive preview ---------- */
+@media screen and (max-width: 900px) {
+  .page { width: 100%; min-height: 0; margin: 0; }
+  .cv-body { grid-template-columns: 1fr; padding: 8mm; gap: 6mm; }
+  .col-side { border-left: 0; padding-left: 0; border-top: 0.3mm solid var(--line); padding-top: 6mm; }
+  .cv-head { padding: 10mm 8mm; }
+  .cv-toolbar .hint { display: none; }
+}
+
+/* ---------- print ---------- */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    background: #fff;
+    font-size: 10pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cv-toolbar { display: none !important; }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    box-shadow: none;
+    break-after: page;
+  }
+  .page:last-of-type { break-after: auto; }
+  .sec, .xp, .proj, .side-block { break-inside: avoid; }
+  a { text-decoration: none; }
+}

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M. Syauqi Arrobani — R&D Engineer</title>
+  <meta name="description" content="Portofolio M. Syauqi Arrobani, R&D Engineer di bidang robotika, embedded system, sistem kendali, dan IoT. Desain PCB, firmware, dan enclosure dari skema sampai produk jadi." />
+  <meta name="author" content="M. Syauqi Arrobani" />
+  <meta property="og:title" content="M. Syauqi Arrobani — R&D Engineer" />
+  <meta property="og:description" content="Desain PCB, firmware, dan enclosure — dari skema sampai siap pakai." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a0b0d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ff6a2b'/%3E%3Ctext x='50' y='72' font-family='Arial' font-size='62' font-weight='bold' text-anchor='middle' fill='white'%3E*%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Kembali ke atas">
+        <span class="brand-mark">*</span>
+        <span class="brand-name" id="brandName">M. Syauqi Arrobani <span>S.T.</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama"></nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema terang/gelap" title="Ganti tema">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="cv.html" id="cvBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Lihat CV
+        </a>
+        <button class="icon-btn nav-toggle" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="icon-btn mm-close" id="menuClose" type="button" aria-label="Tutup menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="mobileLinks"></div>
+  </div>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="hero-pill reveal">
+            <span class="dot"></span>
+            <span id="heroEyebrow">Teknik Elektro · IPK 3,34</span>
+          </div>
+          <h1 class="reveal" data-delay="1" id="heroTitle"></h1>
+          <p class="hero-role reveal" data-delay="1" id="heroRole"></p>
+          <p class="hero-lead reveal" data-delay="2" id="heroLead"></p>
+          <div class="hero-cta reveal" data-delay="3" id="heroCta"></div>
+          <div class="hero-stats reveal" data-delay="4" id="heroStats"></div>
+        </div>
+
+        <div class="hero-visual reveal" data-delay="2">
+          <div class="hero-frame">
+            <img id="heroImg" src="" alt="Board kontroler robot hasil desain sendiri" />
+            <div class="hero-tag">
+              <span class="swatch">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2"/></svg>
+              </span>
+              <span id="heroCaption">Board kontroler robot — desain &amp; perakitan sendiri</span>
+            </div>
+            <div class="hero-meta">EasyEDA · Fusion 360</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marquee"></div>
+    </div>
+
+    <!-- ============ PROFIL ============ -->
+    <section class="section" id="profil">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow" id="profileEyebrow"></span>
+          <h2 id="profileHeading"></h2>
+        </div>
+        <div class="profile-grid">
+          <div class="profile-copy reveal" id="profileCopy"></div>
+          <div class="highlights reveal" data-delay="1" id="highlights"></div>
+        </div>
+        <div class="process reveal" data-delay="1">
+          <div class="process-head">
+            <h3>Cara saya mengerjakan proyek</h3>
+            <span>Enam tahap, satu alur kerja</span>
+          </div>
+          <div class="process-track" id="processTrack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ KEAHLIAN ============ -->
+    <section class="section" id="keahlian">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow" id="skillsEyebrow"></span>
+          <h2 id="skillsHeading"></h2>
+          <p class="lead" id="skillsLead"></p>
+        </div>
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ PENGALAMAN ============ -->
+    <section class="section" id="pengalaman">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow" id="expEyebrow"></span>
+          <h2 id="expHeading"></h2>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- ============ PENDIDIKAN ============ -->
+    <section class="section" id="pendidikan">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow" id="eduEyebrow"></span>
+          <h2 id="eduHeading"></h2>
+        </div>
+        <div class="edu-grid" id="eduGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ PROYEK ============ -->
+    <section class="section" id="proyek">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow" id="projEyebrow"></span>
+          <h2 id="projHeading"></h2>
+          <p class="lead" id="projLead"></p>
+        </div>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ GALERI ============ -->
+    <section class="section" id="galeri">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow" id="galEyebrow"></span>
+          <h2 id="galHeading"></h2>
+          <p class="lead" id="galLead"></p>
+        </div>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <!-- ============ KONTAK ============ -->
+    <section class="contact" id="kontak">
+      <div class="wrap contact-inner">
+        <span class="eyebrow reveal" id="contactEyebrow" style="justify-content:center"></span>
+        <h2 class="reveal" data-delay="1" id="contactHeading"></h2>
+        <p class="lead reveal" data-delay="2" id="contactLead"></p>
+        <div class="reveal" data-delay="2" id="contactCta"></div>
+        <div class="contact-cards reveal" data-delay="3" id="contactCards"></div>
+        <p class="contact-note reveal" data-delay="4" id="contactNote"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p id="footerText"></p>
+      <div class="footer-links">
+        <a href="editor.html">Editor konten</a>
+        <a href="cv.html">CV</a>
+        <a href="#top">Kembali ke atas</a>
+      </div>
+      <p id="footerUpdated"></p>
+    </div>
+  </footer>
+
+  <!-- ============ PROJECT MODAL ============ -->
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="modal-box">
+      <button class="modal-close" type="button" data-close aria-label="Tutup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal-media">
+        <div class="modal-main"><img id="pmImage" src="" alt="" /></div>
+        <div class="modal-thumbs" id="pmThumbs"></div>
+      </div>
+      <div class="modal-body">
+        <span class="modal-cat" id="pmCat"></span>
+        <h2 id="pmTitle"></h2>
+        <p class="summary" id="pmSummary"></p>
+        <div class="modal-block" id="pmProblemWrap">
+          <h4>Tantangan</h4>
+          <p id="pmProblem"></p>
+        </div>
+        <div class="modal-block">
+          <h4>Peran saya</h4>
+          <ul id="pmContribution"></ul>
+        </div>
+        <div class="modal-block">
+          <h4>Teknologi</h4>
+          <div class="chips" id="pmTech"></div>
+        </div>
+        <div class="modal-block">
+          <h4>Hasil</h4>
+          <p id="pmHighlight"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="modal lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+    <div class="modal-box">
+      <button class="modal-close" type="button" data-close aria-label="Tutup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Foto sebelumnya">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Foto berikutnya">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <div class="modal-main"><img id="lbImage" src="" alt="" /></div>
+      <div class="lb-cap" id="lbCap"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
